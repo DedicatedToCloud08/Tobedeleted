@@ -31,13 +31,13 @@ resource "aws_instance" "ec2_instance" {
  # associate_public_ip_address = true     ----- Is redundant as subnet already does this
   key_name = aws_key_pair.key_pair.key_name
   subnet_id = var.subnet_id
-  user_data = <<-EOF
-  #!/bin/bash
-  yum update -y
-  amazon-linux-extras install nginx1 -y
-  systemctl start nginx
-  systemctl enable nginx
-  EOF
+user_data = <<-EOF
+#!/bin/bash
+yum update -y
+amazon-linux-extras install nginx1 -y
+systemctl start nginx
+systemctl enable nginx
+EOF
 
   tags = {
     Name = each.key
