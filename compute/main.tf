@@ -32,7 +32,7 @@ resource "aws_instance" "ec2_instance" {
   key_name = aws_key_pair.key_pair.key_name
   subnet_id = var.subnet_id
   user_data = <<-EOF
-  !#/bin/bash
+  #!/bin/bash
   yum update -y
   amazon-linux-extras install nginx1 -y
   systemctl start nginx
